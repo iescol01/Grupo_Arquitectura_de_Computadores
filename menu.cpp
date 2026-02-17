@@ -1,15 +1,10 @@
 #include <iostream>
-#include <omp.h>
-#include <limits>
-#include <fstream>
 #include <vector>
-#include <algorithm>
 #include <string>
-#include <cstdlib>
-#include <ctime>
-
-
+#include "Ordenador.h"
 #include "ordenarfichero.h"
+#include <ctime>
+#include <limits>
 // codigo del menu
 void menu()
 {
@@ -72,6 +67,20 @@ void operations()
   }
 }
 
+void bubble()
+{
+int v[] = {5, 1, 4, 2, 8};
+int n = 5;
+
+Ordenador o;
+o.ejecutarBubble(v, n);
+
+std::cout << "array ordenado: ";
+for (int i = 0; i < n; i++) {
+    std::cout << v[i] << " ";
+}      
+std::cout << std::endl;
+}
 void bubbleSort()
 {
 
@@ -140,6 +149,7 @@ int fileSort()
   }
 
   std::cout << "Números ordenados y guardados en " << outputFileName << std::endl;
+  return 0;
 }
 
 int main() {
@@ -152,6 +162,7 @@ int main() {
       case 1: helloWorld(); break;
       case 2: MaxMin(); break;
       case 3: operations(); break;
+      case 4: bubble(); break;
       case 5: bubbleSort(); break;
       case 6: fileSort(); break;
       case 7: break;
